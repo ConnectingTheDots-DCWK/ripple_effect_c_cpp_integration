@@ -1,0 +1,108 @@
+{
+  "$comment": "The engine release this binding builds against: its version, the key its manifest is signed with, and the digest of every archive it may download. scripts/pin-engine.sh writes it from a verified manifest; nothing else should. A null digest means no release is pinned yet: configure with RIPPLE_ENGINE_TREE or RIPPLE_ENGINE_DIR instead.",
+  "engine": "1.6.1",
+  "contract": "1.6",
+  "keyId": "0f6fb4654dbef4b7",
+  "urls": [
+    "https://ripplefx.app/go/engine/{tag}/{file}",
+    "https://github.com/ConnectingTheDots-DCWK/ripple_engine_releases/releases/download/{tag}/{file}"
+  ],
+  "archives": {
+    "python": {
+      "x86_64-unknown-linux-gnu": {
+        "file": "ripple-engine-c-1.6.1-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "da01069a1c8ebc8f1d266e2b37bd12a1dcab4bf6a281d21637b1c8b80136c28d"
+      },
+      "aarch64-unknown-linux-gnu": {
+        "file": "ripple-engine-c-1.6.1-aarch64-unknown-linux-gnu.tar.gz",
+        "sha256": "9921c72023ca53444b2cfb26cc9a42fc1474a6d14d228bf31e7b655bdc32cf0f"
+      },
+      "x86_64-apple-darwin": {
+        "file": "ripple-engine-c-1.6.1-x86_64-apple-darwin.tar.gz",
+        "sha256": "95ae94b968ebc66af5fd65d63cf2f842011d5d9d096bba5c9d6a192d1c4114c1"
+      },
+      "aarch64-apple-darwin": {
+        "file": "ripple-engine-c-1.6.1-aarch64-apple-darwin.tar.gz",
+        "sha256": "0407565f9f795ea317f70537fa80ac83edbcd23cb43362cf5dfb8962b5897630"
+      },
+      "x86_64-pc-windows-msvc": {
+        "file": "ripple-engine-c-1.6.1-x86_64-pc-windows-msvc.tar.gz",
+        "sha256": "1a8639a5250d961b42d5ce64a9606b7db3a08a5f117c7f71673598392a162339"
+      },
+      "aarch64-pc-windows-msvc": {
+        "file": "ripple-engine-c-1.6.1-aarch64-pc-windows-msvc.tar.gz",
+        "sha256": "af2c55398e216b5c2b7111786907a090eacc3d03653ac8173271c217a43dbec8"
+      },
+      "aarch64-linux-android": {
+        "file": "ripple-engine-c-1.6.1-aarch64-linux-android.tar.gz",
+        "sha256": "57a7afe722b54a7445eff1e27e095549dc69a65f25f0d68f13a1a59f2e86c793"
+      },
+      "x86_64-linux-android": {
+        "file": "ripple-engine-c-1.6.1-x86_64-linux-android.tar.gz",
+        "sha256": "efb9acc3b2d1418524ffb0647b130d1bbfe797a89d2fa48d444ace12574bcf3e"
+      },
+      "aarch64-apple-ios": {
+        "file": "ripple-engine-c-1.6.1-aarch64-apple-ios.tar.gz",
+        "sha256": "945ee251f91885b531b968bcffd918051416aed65e9ad745b32eb73592876031"
+      },
+      "aarch64-apple-ios-sim": {
+        "file": "ripple-engine-c-1.6.1-aarch64-apple-ios-sim.tar.gz",
+        "sha256": "5617a2e9607a3b6fa2f1f79249dcc812453648e75fa6345c9cc7b9c8b1832d58"
+      },
+      "wasm32-unknown-emscripten": {
+        "file": "ripple-engine-c-1.6.1-wasm32-unknown-emscripten.tar.gz",
+        "sha256": "9df0c86dc8fef4adb588b807f8666a268de54aec6c06cbb5d0504175b1e7ff91"
+      }
+    },
+    "no-python": {
+      "x86_64-unknown-linux-gnu": {
+        "file": "ripple-engine-c-1.6.1-no-python-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "7a3b1a2d9eca0de2a641e8f206514a7bf55cc274e24f7b17d40fb3d0a494d0ca"
+      },
+      "aarch64-unknown-linux-gnu": {
+        "file": "ripple-engine-c-1.6.1-no-python-aarch64-unknown-linux-gnu.tar.gz",
+        "sha256": "bdb4218505682005414b4f69ffc11da40bbf85bd2befbf2bffe5952703297cf3"
+      },
+      "x86_64-apple-darwin": {
+        "file": "ripple-engine-c-1.6.1-no-python-x86_64-apple-darwin.tar.gz",
+        "sha256": "1f4c0e37c214d1756d86721e96c40bfd8b9d5bcfbcb1ead0f11b5a154a4b3428"
+      },
+      "aarch64-apple-darwin": {
+        "file": "ripple-engine-c-1.6.1-no-python-aarch64-apple-darwin.tar.gz",
+        "sha256": "923eea80343b1969b4a3d499a21bceae8dabde076a99badd63aac78f0ff01df3"
+      },
+      "x86_64-pc-windows-msvc": {
+        "file": "ripple-engine-c-1.6.1-no-python-x86_64-pc-windows-msvc.tar.gz",
+        "sha256": "d8c16df2c2ccb7e843d278e5fb7f7be44bff71c15cbbe641ad80c7c3747fe080"
+      },
+      "aarch64-pc-windows-msvc": {
+        "file": "ripple-engine-c-1.6.1-no-python-aarch64-pc-windows-msvc.tar.gz",
+        "sha256": "95a2b8a186534dd1615a7d2a4485824e9fa8e7f9186b632c321bb46d88b589ee"
+      },
+      "aarch64-linux-android": {
+        "file": "ripple-engine-c-1.6.1-no-python-aarch64-linux-android.tar.gz",
+        "sha256": "486dcf44f073afaf801f0b73e4fd19f7e49f6c88f1a33674b931ecf6d4a0ac4f"
+      },
+      "x86_64-linux-android": {
+        "file": "ripple-engine-c-1.6.1-no-python-x86_64-linux-android.tar.gz",
+        "sha256": "dd363fcafbc53d2784987ca1d63411875d38339d744d1ed3fa33d541b301c721"
+      },
+      "aarch64-apple-ios": {
+        "file": "ripple-engine-c-1.6.1-no-python-aarch64-apple-ios.tar.gz",
+        "sha256": "0eef8dc0b6429f702344daceb392877a04105d834f21c9abac2e7abdb34b51b1"
+      },
+      "aarch64-apple-ios-sim": {
+        "file": "ripple-engine-c-1.6.1-no-python-aarch64-apple-ios-sim.tar.gz",
+        "sha256": "f37b1bbdf1a32957eda2ac396aed1a1d4dc7ca94affce7202985a7c60b14f15f"
+      },
+      "wasm32-unknown-emscripten": {
+        "file": "ripple-engine-c-1.6.1-no-python-wasm32-unknown-emscripten.tar.gz",
+        "sha256": "af1443270bac7cc1e9395ae939ac54c58bb6bb7ca8ba59bc0dab9c06cec4098e"
+      }
+    },
+    "conformance": {
+      "file": "ripple-conformance-1.6.1.tar.gz",
+      "sha256": "6d56adc7622d11bb51dabce0c968a58e6fed74c55d0755feb2b95c398075e653"
+    }
+  }
+}
