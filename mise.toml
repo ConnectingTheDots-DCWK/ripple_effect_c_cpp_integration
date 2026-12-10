@@ -49,4 +49,4 @@ python = "3.13.16"
 
 [tasks.doctor]
 description = "Check this machine has the platform tools mise does not pin (compilers, NDK, emsdk), and say how to fix what it lacks."
-run = "bash scripts/doctor.sh"
+run = "bash tool/doctor.sh"

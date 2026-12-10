@@ -41,7 +41,7 @@ jobs:
           [ -s notes.md ] || { echo "::error::CHANGELOG.md has no ## $version section"; exit 1; }
           echo "version=$version" >> "$GITHUB_OUTPUT"
       - name: The pin is a signed release
-        run: bash scripts/pin-engine.sh --verify
+        run: bash tool/pin-engine.sh --verify
       - uses: actions/upload-artifact@v7
         with:
           name: notes

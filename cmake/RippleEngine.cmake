@@ -14,7 +14,7 @@
 #                              an unreleased engine, marked UNVERIFIED
 #
 # The pin is the trust anchor here. CMake cannot check an Ed25519 signature,
-# so the manifest's is checked when the pin is written (scripts/pin-engine.sh)
+# so the manifest's is checked when the pin is written (tool/pin-engine.sh)
 # and again in CI, and a digest in a committed file is what a configure trusts.
 #
 # What it defines:

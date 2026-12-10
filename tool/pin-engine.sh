@@ -4,11 +4,11 @@
 # configure time and cannot verify Ed25519 itself, so this is run by a
 # maintainer when the pin moves, and by CI on every check.
 #
-#   scripts/pin-engine.sh <version>     download the release's manifest, verify
+#   tool/pin-engine.sh <version>     download the release's manifest, verify
 #                                       it against engine-signing.pub, and
 #                                       write every C archive's digest into
 #                                       engine.json
-#   scripts/pin-engine.sh --verify      the same check over the committed pin,
+#   tool/pin-engine.sh --verify      the same check over the committed pin,
 #                                       failing if any digest is not the
 #                                       signed manifest's
 #
