@@ -53,7 +53,7 @@ engine_or_notice() {
 
 configure_and_build() {
   local preset=$1
-  "${r[@]}" cmake --preset "$preset" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON > /dev/null
+  "${r[@]}" cmake --preset "$preset" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
   "${r[@]}" cmake --build --preset "$preset"
 }
 
