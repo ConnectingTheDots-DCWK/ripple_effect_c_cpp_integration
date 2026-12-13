@@ -1,8 +1,8 @@
 # The tools this repository needs at a version, and the one place each
-# version is written. `mise install` puts them on a machine; `mise run doctor`
-# checks a machine against this file and the pins that live elsewhere; a
-# workflow that needs one of these versions reads it through
-# scripts/mise_pin.sh or installs it with jdx/mise-action, never spelling it.
+# version is written. `mise install` puts them on a machine; `ctd-doctor`
+# checks a machine against this file, and `mise run doctor` checks what it
+# leaves to the platform; a workflow that needs one of these versions installs
+# it with jdx/mise-action (or reads it with `ctd-mise-pin`), never spelling it.
 #
 # What is not here, on purpose: CMake's *floor* (3.24) is CMakeLists.txt's and
 # the platform floors are CMakePresets.json's — they are what a consumer gets,
@@ -20,8 +20,9 @@ min_version = { soft = "2026.10.0" }
 lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64", "macos-x64", "windows-x64"]
 
 [tools]
-# The secret scan every commit runs, at the version secrets.yml runs in CI.
-"aqua:trufflesecurity/trufflehog" = "3.99.0"
+# The secret scan every commit runs, at the version the org's secrets.yml
+# (security.yml) runs in CI: its default, so the two move together.
+"aqua:trufflesecurity/trufflehog" = "3.100.1"
 # Not published for Windows as a binary; there it is `pip install pre-commit`.
 "aqua:pre-commit/pre-commit" = { version = "4.7.0", os = ["unix"] }
 
@@ -47,5 +48,5 @@ python = "3.13.16"
 "aqua:jqlang/jq" = "1.8.2"
 
 [tasks.doctor]
-description = "Check this machine has every tool the repository pins, and say how to fix what it lacks."
-run = "bash scripts/doctor.sh"
+description = "Check this machine has the platform tools mise does not pin (compilers, NDK, emsdk), and say how to fix what it lacks."
+run = "bash tool/doctor.sh"

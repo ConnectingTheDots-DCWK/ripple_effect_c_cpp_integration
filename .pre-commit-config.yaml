@@ -1,31 +1,29 @@
-# Hooks for ripple_effect_c_cpp_integration.
+# Setup, once per clone:
+#   pre-commit install --hook-type pre-commit --hook-type pre-push --hook-type commit-msg
+# Pre-commit stays fast; the build and the tests run at pre-push
+# (tool/pre_push.json). `bash tool/check.sh` runs everything, as CI does.
 #
-#   pre-commit install --hook-type pre-commit --hook-type pre-push   once, per clone
-#   pre-commit run --all-files                                       to sweep the tree
-#
-# The secret scan is TruffleHog over what is staged, at the version mise.toml
-# pins — `mise install` puts it and every other tool the hooks run on the
-# machine, and `mise run doctor` says what is missing. Without it the hook
-# fails and says so rather than letting the commit through unscanned. CI's
-# `.github/workflows/secrets.yml` runs the same scan over everything pushed.
-#
-# Formatting is checked, never applied: a hook that rewrites a file under you
-# turns one failed commit into two. `clang-format -i` and `cmake-format -i`
-# by hand.
+# Every tool is mise.toml's: `mise install` puts them on a machine, and
+# `ctd-doctor` says what is missing. Formatting is checked, never applied:
+# `clang-format -i` and `cmake-format -i` by hand.
+default_stages: [pre-commit]
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v5.0.0   # keep current with `pre-commit autoupdate`
     hooks:
+      # Markdown is excluded: two trailing spaces are a hard break.
       - id: trailing-whitespace
+        exclude: \.md$
       - id: end-of-file-fixer
       - id: check-yaml
       - id: check-json
       - id: check-merge-conflict
       - id: check-case-conflict
       - id: mixed-line-ending
+        args: ['--fix=lf']
       - id: check-added-large-files
-        args: ['--maxkb=512']
+        args: ['--maxkb=512']   # stricter than the org's 1024: nothing here is an asset
 
   - repo: https://github.com/codespell-project/codespell
     rev: v2.4.1
@@ -40,28 +38,20 @@ repos:
         args: ['--check']
         additional_dependencies: [pyyaml]
 
+  - repo: https://github.com/ConnectingTheDots-DCWK/ctd_harness
+    rev: v0.1.4   # keep current with `pre-commit autoupdate`
+    hooks:
+      - id: ctd-commit-msg
+      - id: ctd-branch-name
+      - id: ctd-scan-secrets   # pre-commit stage
+      - id: ctd-pre-push       # pre-push stage: tool/pre_push.json
+      - id: ctd-lint-claude-md
+      - id: ctd-check-changelog
+
   - repo: local
     hooks:
-      - id: trufflehog
-        name: secret scan
-        entry: bash tool/trufflehog/scan.sh
-        language: system
-        pass_filenames: false
-        always_run: true
-
       - id: clang-format
         name: clang-format (check)
-        entry: clang-format --dry-run --Werror
+        entry: bash tool/hook.sh clang-format --dry-run --Werror
         language: system
         types_or: [c, c++]
-
-      # The whole suite before a push, on the Linux preset: it needs the
-      # engine, so it runs when engine.json pins a release or
-      # RIPPLE_ENGINE_TREE names a checkout, and says it skipped otherwise.
-      - id: test
-        name: build and test (linux-clang)
-        entry: bash tool/pre_push.sh
-        language: system
-        pass_filenames: false
-        always_run: true
-        stages: [pre-push]

@@ -1,0 +1,17 @@
+{
+  "steps": [
+    {
+      "name": "the pin is a signed release",
+      "paths": ["engine.json", "engine-signing.pub", "tool/pin-engine.sh"],
+      "run": ["bash", "tool/check.sh", "pin"]
+    },
+    {
+      "name": "build and test on this machine's preset",
+      "paths": [
+        "include/**", "cmake/**", "tests/**", "examples/**",
+        "CMakeLists.txt", "CMakePresets.json", "engine.json", "mise.toml", "tool/check.sh"
+      ],
+      "run": ["bash", "tool/check.sh", "test"]
+    }
+  ]
+}

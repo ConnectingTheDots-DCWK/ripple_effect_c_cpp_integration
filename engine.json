@@ -1,5 +1,5 @@
 {
-  "$comment": "The engine release this binding builds against: its version, the key its manifest is signed with, and the digest of every archive it may download. scripts/pin-engine.sh writes it from a verified manifest; nothing else should. A null digest means no release is pinned yet: configure with RIPPLE_ENGINE_TREE or RIPPLE_ENGINE_DIR instead.",
+  "$comment": "The engine release this binding builds against: its version, the key its manifest is signed with, and the digest of every archive it may download. tool/pin-engine.sh writes it from a verified manifest; nothing else should. A null digest means no release is pinned yet: configure with RIPPLE_ENGINE_TREE or RIPPLE_ENGINE_DIR instead.",
   "engine": "1.6.1",
   "contract": "1.6",
   "keyId": "0f6fb4654dbef4b7",

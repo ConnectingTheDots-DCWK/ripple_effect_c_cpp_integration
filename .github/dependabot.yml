@@ -1,6 +1,10 @@
-# The workflows' actions, weekly and in one pull request, so a deprecation
-# (Node 20's, which this file arrived with) is a bump to review rather than a
-# warning in a run log.
+# The workflows' actions, weekly and in one pull request, so a deprecation is
+# a bump to review rather than a warning in a run log. The prefix carries the
+# whole commit convention head (it ends in an emoji, so Dependabot adds no
+# colon): "ci(deps): ⬆️ Bump ...". No other ecosystem: the engine is pinned in
+# engine.json by tool/pin-engine.sh, the tools in mise.toml, and the test
+# dependencies (GoogleTest, nlohmann/json) by FetchContent in CMake, which
+# Dependabot does not read.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -8,6 +12,10 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    open-pull-requests-limit: 3
     groups:
       actions:
         patterns: ["*"]
+    commit-message:
+      prefix: "ci(deps): ⬆️"
+    labels: [dependencies]

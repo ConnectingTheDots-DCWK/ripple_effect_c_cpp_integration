@@ -8,45 +8,49 @@
 # While no release is pinned (every digest null), there is no engine CI can
 # fetch — the engine's source is private — so everything past the formatting
 # is skipped with a notice. Locally, RIPPLE_ENGINE_TREE builds one.
+#
+# Every leg runs tool/check.sh, the definition of green the hooks use; this
+# file only chooses the machines and installs mise.toml's tools on them.
 
 name: Check
 
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: check-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   format:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       # The versions are mise.toml's, so CI checks with what the hooks run.
       - uses: jdx/mise-action@2d8d4cafcbd33be2ea37d2b6f5ad595363d1f1ca # v5.1.1
         with:
           version: 2026.10.2
           install_args: python aqua:astral-sh/uv pipx:clang-format pipx:cmakelang
-      - name: clang-format
-        run: |
-          git ls-files '*.c' '*.h' '*.cpp' '*.hpp' | xargs clang-format --dry-run --Werror
-      - name: cmake-format
-        run: |
-          git ls-files 'CMakeLists.txt' '*/CMakeLists.txt' '*.cmake' | xargs cmake-format --check
+      - run: bash tool/check.sh format
 
   pin:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     outputs:
       pinned: ${{ steps.pin.outputs.pinned }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - id: pin
         name: Is a release pinned?
         run: |
@@ -58,7 +62,7 @@ jobs:
           fi
       - name: The pin is a signed release
         if: steps.pin.outputs.pinned == 'true'
-        run: bash scripts/pin-engine.sh --verify
+        run: bash tool/check.sh pin
 
   build:
     needs: pin
@@ -67,18 +71,20 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-latest, preset: linux-gcc }
-          - { os: ubuntu-latest, preset: linux-clang, tidy: true }
-          - { os: ubuntu-latest, preset: linux-asan }
-          - { os: ubuntu-latest, preset: linux-static }
-          - { os: ubuntu-latest, preset: linux-no-python }
-          - { os: macos-latest, preset: macos-clang }
-          - { os: windows-latest, preset: windows-msvc }
+          - { os: ubuntu-26.04, preset: linux-gcc }
+          - { os: ubuntu-26.04, preset: linux-clang, tidy: true }
+          - { os: ubuntu-26.04, preset: linux-asan }
+          - { os: ubuntu-26.04, preset: linux-static }
+          - { os: ubuntu-26.04, preset: linux-no-python }
+          - { os: macos-26, preset: macos-clang }
+          - { os: windows-2025-vs2026, preset: windows-msvc }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/msvc-env
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/msvc-env
         if: runner.os == 'Windows'
       # After the developer prompt, whose PATH carries Visual Studio's own
       # CMake and Ninja: mise's are put in front of them.
@@ -90,20 +96,20 @@ jobs:
         with:
           path: out/build/${{ matrix.preset }}/_ripple_engine/downloads
           key: engine-${{ matrix.preset }}-${{ hashFiles('engine.json') }}
-      - name: Configure
-        run: cmake --preset ${{ matrix.preset }} -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
-      - name: Build
-        run: cmake --build --preset ${{ matrix.preset }}
-      - name: Test
-        run: ctest --preset ${{ matrix.preset }}
+      - name: Configure, build and test
+        shell: bash
+        run: bash tool/check.sh test "$PRESET"
+        env:
+          PRESET: ${{ matrix.preset }}
       # mise.toml's clang-tidy, not the image's: a newer LLVM reports more,
       # and the version is moved on purpose rather than by a runner update.
       - name: clang-tidy
         if: matrix.tidy
         run: |
           mise install python aqua:astral-sh/uv pipx:clang-tidy
-          git ls-files 'tests/*.cpp' 'tests/*.c' 'examples/*.cpp' 'examples/*.c' \
-            | xargs mise exec -- clang-tidy -p out/build/${{ matrix.preset }} --quiet
+          bash tool/check.sh tidy "$PRESET"
+        env:
+          PRESET: ${{ matrix.preset }}
 
   # The engine for a page built with Emscripten, played under node by every
   # Emscripten the engine's own release links it with: the oldest it
@@ -117,10 +123,12 @@ jobs:
       matrix:
         emsdk: ["4.0.10", "4.0.19", "6.0.12"]
         preset: [emscripten, emscripten-no-python]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/cache@v6
         with:
           path: out/build/${{ matrix.preset }}/_ripple_engine/downloads
@@ -138,17 +146,19 @@ jobs:
       - name: Configure, build and test under node
         run: |
           EMSDK_QUIET=1 source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
-          cmake --preset ${{ matrix.preset }}
-          cmake --build --preset ${{ matrix.preset }}
-          ctest --preset ${{ matrix.preset }}
+          bash tool/check.sh test "$PRESET"
+        env:
+          PRESET: ${{ matrix.preset }}
 
   android:
     needs: pin
     if: needs.pin.outputs.pinned == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       # CMake and Ninja at mise.toml's versions rather than the image's.
       - uses: jdx/mise-action@2d8d4cafcbd33be2ea37d2b6f5ad595363d1f1ca # v5.1.1
         with:
@@ -161,8 +171,7 @@ jobs:
       - name: Configure and build
         run: |
           export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
-          cmake --preset android-arm64
-          cmake --build --preset android-arm64
+          bash tool/check.sh build android-arm64
 
   # The device leg only links against the engine's iOS library — nothing in CI
   # runs on a device. The simulator leg boots a simulator and runs the whole
@@ -177,10 +186,12 @@ jobs:
       fail-fast: false
       matrix:
         preset: [ios-arm64, ios-simulator]
-    runs-on: macos-latest
+    runs-on: macos-26
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/cache@v6
         with:
           path: out/build/${{ matrix.preset }}/_ripple_engine/downloads
@@ -203,10 +214,9 @@ jobs:
           # Warm Core Simulator's spawn path so test discovery's first spawn
           # does not pay the cold start inside its timeout.
           xcrun simctl spawn booted /usr/bin/true || true
-      - name: Configure
-        run: cmake --preset ${{ matrix.preset }}
-      - name: Build
-        run: cmake --build --preset ${{ matrix.preset }}
-      - name: Test on the simulator
+      - name: Build (the device leg only links)
+        if: matrix.preset == 'ios-arm64'
+        run: bash tool/check.sh build ios-arm64
+      - name: Build and test on the simulator
         if: matrix.preset == 'ios-simulator'
-        run: ctest --preset ${{ matrix.preset }}
+        run: bash tool/check.sh test ios-simulator
