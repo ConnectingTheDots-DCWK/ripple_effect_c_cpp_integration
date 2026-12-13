@@ -36,7 +36,7 @@ jobs:
         with:
           persist-credentials: false
       # The versions are mise.toml's, so CI checks with what the hooks run.
-      - uses: jdx/mise-action@2d8d4cafcbd33be2ea37d2b6f5ad595363d1f1ca # v5.1.1
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
           version: 2026.10.2
           install_args: python aqua:astral-sh/uv pipx:clang-format pipx:cmakelang
@@ -88,7 +88,7 @@ jobs:
         if: runner.os == 'Windows'
       # After the developer prompt, whose PATH carries Visual Studio's own
       # CMake and Ninja: mise's are put in front of them.
-      - uses: jdx/mise-action@2d8d4cafcbd33be2ea37d2b6f5ad595363d1f1ca # v5.1.1
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
           version: 2026.10.2
           install_args: aqua:Kitware/CMake aqua:ninja-build/ninja
@@ -134,7 +134,7 @@ jobs:
           path: out/build/${{ matrix.preset }}/_ripple_engine/downloads
           key: engine-${{ matrix.preset }}-${{ hashFiles('engine.json') }}
       # CMake and Ninja at mise.toml's versions rather than the image's.
-      - uses: jdx/mise-action@2d8d4cafcbd33be2ea37d2b6f5ad595363d1f1ca # v5.1.1
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
           version: 2026.10.2
           install_args: aqua:Kitware/CMake aqua:ninja-build/ninja
@@ -160,7 +160,7 @@ jobs:
         with:
           persist-credentials: false
       # CMake and Ninja at mise.toml's versions rather than the image's.
-      - uses: jdx/mise-action@2d8d4cafcbd33be2ea37d2b6f5ad595363d1f1ca # v5.1.1
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
           version: 2026.10.2
           install_args: aqua:Kitware/CMake aqua:ninja-build/ninja
@@ -197,7 +197,7 @@ jobs:
           path: out/build/${{ matrix.preset }}/_ripple_engine/downloads
           key: engine-${{ matrix.preset }}-${{ hashFiles('engine.json') }}
       # CMake and Ninja at mise.toml's versions rather than the image's.
-      - uses: jdx/mise-action@2d8d4cafcbd33be2ea37d2b6f5ad595363d1f1ca # v5.1.1
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
           version: 2026.10.2
           install_args: aqua:Kitware/CMake aqua:ninja-build/ninja
